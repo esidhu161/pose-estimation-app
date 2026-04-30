@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pose Estimation App</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #333;
+        }
+
+        .container {
+            width: 450px;
+            margin: auto;
+            margin-top: 40px;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 6px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3c72;
+        }
+
+        h3 {
+            margin-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        input[type="file"] {
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #16325c;
+        }
+
+        .info {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .theory {
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            background: #f4f7fb;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        hr {
+            margin: 25px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🧠 Pose Estimation</h1>
+
+    <!-- IMAGE -->
+    <div class="section">
+        <h3>📸 Upload Image</h3>
+        <form action="/upload_image" method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required>
+            <button type="submit">Upload Image</button>
+        </form>
+        <p class="info">Max size: <b>5 MB</b> | JPG, PNG</p>
+    </div>
+
+    <hr>
+
+    <!-- VIDEO -->
+    <div class="section">
+        <h3>🎥 Upload Video</h3>
+        <form action="/upload_video" method="POST" enctype="multipart/form-data">
+            <input type="file" name="video" accept="video/*" required>
+            <button type="submit">Upload Video</button>
+        </form>
+        <p class="info">Max size: <b>50 MB</b> | Recommended short clips</p>
+    </div>
+
+    <!-- THEORY SECTION -->
+    <div class="theory">
+        <h3>📘 How Pose Estimation Works</h3>
+        <p>
+        This system uses a deep learning model called <b>MoveNet</b> from 
+        :contentReference[oaicite:0]{index=0}.
+        It detects human body keypoints such as head, shoulders, elbows, hips, knees, and ankles.
+        </p>
+
+        <p>
+        For each frame (image or video), the model:
+        </p>
+
+        <ul>
+            <li>🔍 Detects multiple people in the frame</li>
+            <li>📍 Predicts 17 body keypoints per person</li>
+            <li>📊 Assigns confidence scores to each keypoint</li>
+            <li>🔗 Connects keypoints to form a skeleton structure</li>
+        </ul>
+
+        <p>
+        In videos, this process is applied frame-by-frame, allowing motion tracking and posture analysis.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

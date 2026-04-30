@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Processing Video</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            margin-top: 120px;
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background: #ccc;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .progress {
+            height: 25px;
+            width: 0%;
+            background: #00ffcc;
+            transition: width 0.4s;
+        }
+
+        #percent {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🎥 Processing Video</h2>
+    <p>Analyzing human poses... Please wait</p>
+
+    <div class="progress-bar">
+        <div id="bar" class="progress"></div>
+    </div>
+
+    <p id="percent">0%</p>
+</div>
+
+<script>
+let job_id = "{{ job_id }}";
+
+function checkProgress() {
+    fetch(`/progress/${job_id}`)
+    .then(res => res.json())
+    .then(data => {
+        let percent = data.progress;
+
+        document.getElementById("bar").style.width = percent + "%";
+        document.getElementById("percent").innerText = percent + "%";
+
+        if (data.done) {
+            window.location.href = `/result/${job_id}`;
+        } else {
+            setTimeout(checkProgress, 1000);
+        }
+    });
+}
+
+checkProgress();
+</script>
+
+</body>
+</html>
